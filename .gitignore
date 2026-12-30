@@ -1,0 +1,16 @@
+# Save files
+saves/*
+
+# Keep placeholder
+!saves/.gitkeep
+
+# Temporary files
+*.tmp
+*.log
+
+# PowerShell
+*.ps1xml
+
+# IDE
+.vscode/
+.idea/
