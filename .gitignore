@@ -1,0 +1,23 @@
+# Random Tester files
+Templates.ps1
+main.ps1
+
+# PowerShell temporary files
+*.tmp
+*.log
+*.bak
+
+# PowerShell module analysis / test output
+*.coverage
+TestResults/
+
+# VS Code workspace settings
+.vscode/
+
+# OS-generated files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+temp/
+tmp/
