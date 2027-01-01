@@ -22,6 +22,10 @@ function MapTOString{
     $DisplayForm = ""
     for($y = 0; $y -lt $Global:Height; $y++){
         for($x = 0; $x -lt $Global:Width; $x++){
+            if ($Global:Player.Position.X -eq $x -and $Global:Player.Position.Y -eq $y){
+                $DisplayForm += "P "
+                continue
+            }
             $DisplayForm += "$($Global:Map[$y,$x]) "
         }
         $DisplayForm += "`n"

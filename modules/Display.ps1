@@ -1,40 +1,36 @@
-function Display{
-
 
 
 $ESC = [char]27
 $Green = "$ESC[32m"
 $Reset = "$ESC[0m"
+$Red = "$ESC[31m"
+$ClearToEnd = "$ESC[J"
+$ClearLine = "$ESC[K"
 
-# Clear-Host
-[Console]::CursorVisible = $false
+function Display{
 
 
-$Stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
-$FrameCount = 0
-
-try {
-    while($true){
-        $FrameStart = $Stopwatch.Elapsed.TotalMilliseconds
-        
         $TempMap = MapToString
 
-        $FrameCount++
-        $FrameBuffer = "$Green$Banner`n$TempMap$Reset`n"
+        $FrameBuffer = "$Banner`n$TempMap$Reset`n"
          
-        [Console]::SetCursorPosition(0,0)
-        [Console]::Write($FrameBuffer)
-
-        $Elapsed = $Stopwatch.Elapsed.TotalMilliseconds-$FrameStart
+        $PlainFrame = $FrameBuffer -replace "$ESC\[[0-9;]*[a-zA-Z]", ""
+        $FrameLines = $PlainFrame -split "`r?`n"
+        $ReqHeight = $FrameLines.Count + 1
+        $ReqWidth = ($FrameLines | Measure-Object -Property Length -Maximum).Maximum + 1
         
-        $SleepTime = [Math]::Max(0, [int]($TargetFrameTimeMs - $Elapsed))
-        if ($SleepTime -gt 0){
-            Start-Sleep -Milliseconds $SleepTime
+        $ConsoleWidth = [Console]::WindowWidth
+        $ConsoleHeight = [Console]::WindowHeight
+        
+        if ($ReqWidth -gt $ConsoleWidth -or $ReqHeight -gt $ConsoleHeight) {
+            $FrameBuffer = "$($Red)Console window is too small. Please resize the window to at least $ReqWidth x $ReqHeight.$Reset" 
+            
+          
         }
-    }
-}
-finally {
-    [Console]::CursorVisible = $true
-}
 
-}
+        $CleanBuffer = ($FrameBuffer -replace "`r?`n", "$ClearLine`n") +  "$ClearLine$ClearToEnd"
+
+        [Console]::SetCursorPosition(0,0)
+        [Console]::Write($CleanBuffer)
+
+    }
