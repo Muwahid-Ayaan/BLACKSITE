@@ -2,17 +2,19 @@
 
 $ESC = [char]27
 $Green = "$ESC[32m"
+$Blue = "$ESC[34m"
 $Reset = "$ESC[0m"
 $Red = "$ESC[31m"
 $ClearToEnd = "$ESC[J"
 $ClearLine = "$ESC[K"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Display{
 
 
         $TempMap = MapToString
-
-        $FrameBuffer = "$Banner`n$TempMap$Reset`n"
+        $TaskDisplay = Get-TaskDisplay
+        $FrameBuffer = "$Global:Banner$TempMap$TaskDisplay$Reset`n"
          
         $PlainFrame = $FrameBuffer -replace "$ESC\[[0-9;]*[a-zA-Z]", ""
         $FrameLines = $PlainFrame -split "`r?`n"

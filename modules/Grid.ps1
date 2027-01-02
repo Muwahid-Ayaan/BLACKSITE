@@ -19,6 +19,9 @@ function GenerateMap{
 
 function MapTOString{
     
+    if($Global:TaskActive){
+        return ""
+    }
     $DisplayForm = ""
     for($y = 0; $y -lt $Global:Height; $y++){
         for($x = 0; $x -lt $Global:Width; $x++){
@@ -26,12 +29,15 @@ function MapTOString{
                 $DisplayForm += "P "
                 continue
             }
-            $DisplayForm += "$($Global:Map[$y,$x]) "
+
+            $DisplayForm += "$($Global:Map[$y,$x]) " 
         }
         $DisplayForm += "`n"
         }
        
     return $DisplayForm
 }    
+
+
 
 

@@ -12,6 +12,7 @@ $_Banner = @"
  ___  ___  ___  ___  ___  ___  ___  ___  ___  ___  ___  
 (___)(___)(___)(___)(___)(___)(___)(___)(___)(___)(___) 
                                                         
+`n
 "@
 
 function DefineConstants{
@@ -28,9 +29,180 @@ function DefineConstants{
         Default {Write-Host "Difficulty undefined, Defaulting to easy";$TempHeight = 10;$TempWidth = 10}
     }
     $TargetTime = [double](1000.0/$fps)
-
+    New-Variable -Name "Difficulty" -Value $Difficulty -Option ReadOnly -Scope Global -Force
     New-Variable -Name "Height" -Value $TempHeight -Option ReadOnly -Scope Global -Force
     New-Variable -Name "Width" -Value  $TempWidth -Option ReadOnly -Scope Global -Force
     New-Variable -Name "Banner" -Value $_Banner -Option ReadOnly -Scope Global -Force
     New-Variable -Name "TargetMs" -Value $TargetTime -Option ReadOnly -Scope Global -Force
 }
+
+
+function Exchange-Letter{
+    param(
+        [char]$letter
+    )
+    $_output = ""
+    switch ($letter) {
+        "A" { $_output = "       
+       
+▄████▄ 
+██▄▄██ 
+██  ██ 
+       " }
+        "B" { $_output = "       
+       
+█████▄ 
+██▄▄██ 
+██▄▄█▀ 
+       " }
+        "C" { $_output = "       
+       
+▄█████ 
+██     
+▀█████ 
+       " }
+        "D" { $_output = "       
+       
+████▄  
+██  ██ 
+████▀  
+       " }
+        "E" { $_output = "       
+       
+██████ 
+██▄▄   
+██▄▄▄▄ 
+       "}
+        "F" { $_output = "       
+       
+██████ 
+██▄▄   
+██     
+       " }
+        "G" { $_output = "        
+        
+ ▄████  
+██  ▄▄▄ 
+ ▀███▀  
+        " }
+        "H" { $_output = "       
+       
+██  ██ 
+██████ 
+██  ██ 
+       " }
+        "I" { $_output = "   
+   
+██ 
+██ 
+██ 
+   " }
+        "J" { $_output = "      
+      
+   ██ 
+   ██ 
+████▀ 
+      " }                        
+        "K" { $_output = "       
+       
+██ ▄█▀ 
+████   
+██ ▀█▄ 
+       " }
+        "L" { $_output = "       
+       
+██     
+██     
+██████ 
+       " }
+        "M" { $_output = "         
+         
+██▄  ▄██ 
+██ ▀▀ ██ 
+██    ██ 
+         " }
+        "N" { $_output = "        
+        
+███  ██ 
+██ ▀▄██ 
+██   ██ 
+        " }
+        "O" { $_output = "       
+       
+██████ 
+██  ██ 
+██████ 
+       " }
+        "P" { $_output = "       
+       
+█████▄ 
+██▄▄█▀ 
+██     
+       " }
+        "Q" { $_output = "        
+        
+▄█████▄ 
+██ ▄ ██ 
+▀█████▀ 
+     ▀▀ " }
+        "R" { $_output = "        
+        
+█████▄  
+██▄▄██▄ 
+██   ██ 
+        " }
+        "S" { $_output = "       
+       
+▄█████ 
+▀▀▀▄▄▄ 
+█████▀ 
+       " }
+        "T" { $_output = "       
+       
+██████ 
+  ██   
+  ██   
+       " }
+        "U" { $_output = "       
+       
+██  ██ 
+██  ██ 
+██████ 
+       " }
+        "V" { $_output = "       
+       
+██  ██ 
+██▄▄██ 
+ ▀██▀  
+       " }
+        "W" { $_output = "          
+          
+██     ██ 
+██ ▄█▄ ██ 
+ ▀██▀██▀  
+          " }
+        "X" { $_output = "       
+       
+██  ██ 
+ ████  
+██  ██ 
+       " }
+        "Y" { $_output = "       
+       
+██  ██ 
+ ▀██▀  
+  ██   
+       " }
+        "Z" { $_output = "       
+       
+██████ 
+ ▄▄▀▀  
+██████ 
+       " }
+        Default {}
+    }
+    return $_output
+
+}
+
+

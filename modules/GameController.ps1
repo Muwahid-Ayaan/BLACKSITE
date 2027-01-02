@@ -16,6 +16,7 @@ try {
        
         Display
         KeyPressHandler
+        
         $Elapsed = $Stopwatch.Elapsed.TotalMilliseconds-$FrameStart
         
         $SleepTime = [Math]::Max(0, [int]($Global:TargetMs - $Elapsed))
@@ -39,7 +40,6 @@ function ContainsKey {
 }
 
 function KeyPressHandler {
-    $timer_ = [System.Diagnostics.Stopwatch]::StartNew()
     if ([Console]::KeyAvailable) {
         $PressedKeys  = [System.Collections.Generic.List[ConsoleKey]]::new()
         while ([Console]::KeyAvailable) {
@@ -50,10 +50,15 @@ function KeyPressHandler {
         if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::A)) {MovePlayer -Direction "Left"}
         if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::D)) {MovePlayer -Direction "Right"}
         if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::S)) {MovePlayer -Direction "Down"}
-
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::T)) {$Global:TaskActive = $true; $Global:TaskPassword = $true}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::F)) {  $Global:TaskPassword = $false; $Global:TaskActive = $false}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::UpArrow)) {GuessPassword -UpArrow $true}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::LeftArrow)) {GuessPassword -LeftArrow $true}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::RightArrow)) {GuessPassword -RightArrow $true}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::DownArrow)) {GuessPassword -DownArrow $true}
+        if(ContainsKey -PressedKeys $PressedKeys -Key ([ConsoleKey]::Escape)) {exit}
         
     }
-    Write-Host $timer_.Elapsed.TotalMilliseconds  
 
 
 }
